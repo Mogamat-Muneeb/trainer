@@ -1,0 +1,24 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthContext";
+import App from "./App";
+import "./index.css";
+import { ThemeProvider } from "./provider/theme-provider";
+import { TProvider } from "./provider/ToastProvider";
+import { LogWorkoutProvider } from "./provider/LogWorkoutProvider";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <ThemeProvider>
+          <LogWorkoutProvider>
+            <TProvider />
+            <App />
+          </LogWorkoutProvider>
+        </ThemeProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
+);
